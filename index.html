@@ -1,0 +1,110 @@
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" href="./assets/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy</title>
+</head>
+<body>
+<div class="loader-layer d-flex position-absolute top-0 bottom-0 end-0 start-0 align-items-center justify-content-center z-3">
+  <span class="loader"></span>
+</div>
+<div class=" position-fixed vh-100 d-flex navbar1">
+    <div class="side-nav d-flex flex-column align-items-center justify-content-between bg-white p-2 py-4">
+        <img src="./assets/logo.png" style="width: 50px;" alt="">
+        <button class="btn p-2 border-0 " type="button" onclick="openNav(); closeNav()" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"><i class="fa-solid fa-bars fs-3"></i></button>
+        <div class="nav-icons d-flex flex-column"><i class="fa-solid fa-globe pb-1"></i>
+        <i class="fa-solid fa-share-nodes"></i></div>
+    </div>
+
+<div class="offcanvas offcanvas-start bg-black d-flex pt-4" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+  <div class="text-white overflow-hidden">
+    <ul class="nav-links">
+    <li class="links" id="Search"><a onclick="openSearch(); closeNav()" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"  class="py-2" >Search</a></li>
+    <li class="links link-active0 py-2" ><a  onclick="categoryMeals(); closeNav()" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"   class="py-2" >Categories</a></li>
+    <li class="links link-active1 py-2 "><a  onclick="areaMeals(); closeNav()" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"    class="py-2" >Area</a></li>
+    <li class="links link-active2 py-2 "><a  onclick="ingredientsMeals(); closeNav()" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"   class="py-2" >Ingredients</a></li>
+    <li class="links link-active3 py-2 "><a onclick="openContact();" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"   class="py-2" >Contact Us </a></li>
+  </ul>
+</div>
+  <div class="offcanvas-body text-white align-self-baseline">
+    <i class="fa-brands fa-facebook"></i>
+    <i class="fa-brands fa-twitter"></i>
+    <i class="fa-solid fa-globe"></i>
+    <p>Copyright ©  All Rights Reserved.</p>
+  </div>
+</div>
+</div>
+
+<div class="search-inputs z-3 d-none">
+  <div class="container col-md-9 p-4 d-flex justify-content-center">
+    <input type="text" class="form-control col-md-5 bg-transparent me-3 text-white search" id="input1" oninput="displayMeals(this,'s' , 'search')" placeholder="Search By Name" style="max-width: 520px;">
+    <input type="text" class="form-control col-md-5 bg-transparent search text-white" id="input2" oninput="displayMealsByLetter(this,'f' , 'search')" placeholder="Search By Name" maxlength="1" style="max-width: 520px;">
+  </div>
+</div>
+  <div class="container pt-5" >
+    <div class="row" id="search-content">
+
+    </div>
+  </div>
+  <div class="container position-absolute top-0 end-0 bottom-0 start-0 pt-5 details d-none">
+
+  </div>
+  <div class="container position-absolute top-0 bottom-0 end-0 start-0 category-meals py-4 d-none">
+    <div class="row" id="category">
+
+      </div>
+    </div>
+      <div class="container position-absolute top-0 bottom-0 end-0 start-0 area-meals py-4 d-none">
+    <div class="row" id="area">
+
+      </div>
+    </div>
+      <div class="container position-absolute top-0 bottom-0 end-0 start-0 ingredients-meals py-4 d-none">
+    <div class="row" id="ingredients">
+
+      </div>
+    </div>
+    <div class="container position-absolute top-0 bottom-0 end-0 start-0 contact py-4 col-md-8 d-flex d-none">
+      <form>
+          <div class="row justify-content-center align-self-center">
+        <div class="col-md-6"><input class="form-control me-4 p-1 mb-4" id="name" oninput="validate(this)" type="text" placeholder="Enter Your Name" aria-label="default input example">
+        <div class="alert alert-danger d-none w-100 mt-2" id="valid-name">
+                    Special characters and numbers not allowed
+                  </div>
+        </div>
+        <div class="col-md-6"><input type="email" class="form-control mb-4 p-1" id="email" oninput="validate(this)" placeholder="Enter Your Email">
+        <div class="alert alert-danger d-none w-100 mt-2" id="valid-email">
+                    invalid email
+                  </div></div>
+        <div class="col-md-6"><input class="form-control mb-4 me-4 p-1" type="tel" id="phone" oninput="validate(this)" placeholder="Enter Your Phone" aria-label="default input example">
+        <div class="alert alert-danger d-none w-100 mt-2" id="valid-phone">
+                    invalid phone number
+                  </div></div>
+        <div class="col-md-6"><input class="form-control mb-4 p-1" type="number" id="age" oninput="validate(this)" placeholder="Enter Your Age" aria-label="default input example">
+        <div class="alert alert-danger d-none w-100 mt-2" id="valid-age">
+                    invalid age
+                  </div>
+        </div>
+        <div class="col-md-6"><input type="password" id="password" oninput="validate(this)" class="form-control mb-4 me-4 p-1" placeholder="Enter Your Password" aria-describedby="passwordHelpBlock">
+        <div class="alert alert-danger d-none w-100 mt-2 " id="valid-password">
+                    At least 8 characters long <br>At least one lowercase letter <br> At least one uppercase letter <br> At least one digit <br> At least one special character
+                  </div></div>
+        <div class="col-md-6"><input type="password" id="repassword" oninput="validate(this)" class="form-control mb-4 p-1" placeholder="Repassword" aria-describedby="passwordHelpBlock">
+        <div class="alert alert-danger d-none w-100 mt-2" id="valid-repassword">
+                    Password must match
+                  </div></div>
+      </form>
+      <button type="submit" id="submitButton" class="btn btn-outline-danger col-md-1 disabled">submit</button>
+    </div>
+    </div>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
+
+
+
